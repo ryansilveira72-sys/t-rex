@@ -1,6 +1,7 @@
 //T-Rex 
 let trex;
 let trexRunning;
+let trexCollided;
 
 //Chão
 let ground;
@@ -31,6 +32,7 @@ let gameState = PLAY;
 //pré carregamentos
 function preload(){
   trexRunning = loadAnimation ("trex1.png","trex2.png","trex3.png");
+  trexCollided = loadAnimation ("trex_collided.png");
   groundImage = loadImage("ground2.png");
   cloudImage = loadImage("cloud.png");
   obstacle1 = loadImage("obstacle1.png");
@@ -54,6 +56,7 @@ function setup(){
   //sprite do T-Rex
   trex = createSprite (50,160,20,50); 
   trex.addAnimation ("running",trexRunning);
+  trex.addAnimation ("collided",trexCollided);
   trex.scale = 0.5;
   trex.x = 50;
 
@@ -110,9 +113,12 @@ if(obstacleGroup.isTouching(trex)){
    ground.velocityX = 0;
     obstaclesGroup.setVelocityXEach(0);
     cloudsGroup.setVelocityXEach(0);
+    trex.changeAnimation("collided",trexCollided);
+    obstaclesGroup.setLifetimeEach(-1);
+    cloudsGroup.setLifetimeEach(-1);
+    trex.velocityY = 0;
     
  
-    
   }
 
 
