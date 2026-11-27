@@ -26,7 +26,13 @@ const PLAY = 1;
 const END = 0;
 
 //game State
-let gameState = PLAY; 
+let gameState = PLAY;
+//derrota
+let gameOver;
+let gameOverImg;
+//restart
+let restart;
+let restartImg;
 
 
 //pré carregamentos
@@ -41,6 +47,9 @@ function preload(){
   obstacle4 = loadImage("obstacle4.png");
   obstacle5 = loadImage("obstacle5.png");
   obstacle6 = loadImage("obstacle6.png");
+  gameOverImg = loadImage("gameOver.png");
+  restartImg = loadImage("restart.png");
+  
   
 }
   
@@ -68,7 +77,18 @@ function setup(){
   invisibleGround.visible = false;
 
   obstaclesGroup = mew Group();
-  cloudsGroup = mew Group(); 
+  cloudsGroup = mew Group();
+
+gameOver = createSprite(widh/2,height/2-10);
+  gameOver.addImage(gameOverImg);
+  gameOver.scale = 0.9;
+
+  restart = createSprite(widhl2,haight/2+40);
+  restart.addImage(restartImg);
+  restart.scale = 0.8;
+  
+  
+  
 
   trex.debug = true;
   trex.setCollider("circle",0,0,40);
@@ -103,9 +123,11 @@ function draw(){
 spawnObstacles();
 if(obstacleGroup.isTouching(trex)){
   gameState = END;
-  
+
 }
-    
+    //invisível 
+   gameOver.visible = false;
+    restart.visible = false;
     
     
   }
@@ -117,7 +139,13 @@ if(obstacleGroup.isTouching(trex)){
     obstaclesGroup.setLifetimeEach(-1);
     cloudsGroup.setLifetimeEach(-1);
     trex.velocityY = 0;
-    
+    gameOver.visible = true;
+    restart.visible = true;
+    if(mausePressedOver(restart)){
+    reset(); 
+
+      
+    }
  
   }
 
@@ -193,6 +221,14 @@ obstacle.scale = 0.5;
   
   
 }
-
+function reset(){
+gameState = PLAY;
+  gameOver.visible = false;
+    restart.visible = false;
+  obstaclesGroup.destroyEach();
+  cloudsGroup.destroyEach();
+  trex.changeAnimation("running",trexRunning);
+  score = 0;
+}
 
 
