@@ -21,18 +21,30 @@ let obstaclesGroup;
 //pontuação
 let score = 0;
 
+//
+let nextCheckPoint;
+
+
+
 //constante
 const PLAY = 1;
 const END = 0;
 
 //game State
 let gameState = PLAY;
+
 //derrota
 let gameOver;
 let gameOverImg;
+
 //restart
 let restart;
 let restartImg;
+
+//sons
+let jumpSound;
+let checkPointSound;
+let dieSound; 
 
 
 //pré carregamentos
@@ -49,6 +61,9 @@ function preload(){
   obstacle6 = loadImage("obstacle6.png");
   gameOverImg = loadImage("gameOver.png");
   restartImg = loadImage("restart.png");
+  jumpSound = loadSound("jump.mp3");
+  checkPointSound = loadSound("checkPoint.mp3");
+  dieSound = loadSound("die.mp3");
   
   
 }
@@ -106,7 +121,13 @@ function draw(){
     //
     ground.velocityX = -2;
     //
-    score = score + Math.round(frameCount/60);
+    score +=Math.max(1,Math.floor(getFrameRate()/60));
+    if(score>nextCheckPoint){;
+nextCheckPoint += 1000;
+      
+
+      
+    }
     //
     if(ground.x < 0){
     ground.x = ground.width/2;
@@ -114,6 +135,7 @@ function draw(){
     //pulo
       if(keyDown("space"))&& trex.y >= 100 { 
     trex.velocityY = -10;
+        jumpSound.play();
       }
      //gravidade
       trex.velocityY += 0.8;
@@ -122,6 +144,7 @@ function draw(){
     //obstáculos 
 spawnObstacles();
 if(obstacleGroup.isTouching(trex)){
+  dieSound.play();
   gameState = END;
 
 }
@@ -131,6 +154,7 @@ if(obstacleGroup.isTouching(trex)){
     
     
   }
+    
   else if(gameState === END){
    ground.velocityX = 0;
     obstaclesGroup.setVelocityXEach(0);
