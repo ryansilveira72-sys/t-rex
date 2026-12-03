@@ -21,10 +21,8 @@ let obstaclesGroup;
 //pontuação
 let score = 0;
 
-//
+// contador de checkpoint
 let nextCheckPoint;
-
-
 
 //constante
 const PLAY = 1;
@@ -46,7 +44,6 @@ let jumpSound;
 let checkPointSound;
 let dieSound; 
 
-
 //pré carregamentos
 function preload(){
   trexRunning = loadAnimation ("trex1.png","trex2.png","trex3.png");
@@ -63,19 +60,13 @@ function preload(){
   restartImg = loadImage("restart.png");
   jumpSound = loadSound("jump.mp3");
   checkPointSound = loadSound("checkPoint.mp3");
-  dieSound = loadSound("die.mp3");
-  
-  
+  dieSound = loadSound("die.mp3");  
 }
   
 
 //configuração inicial
 function setup(){
   createCanvas(600,200);
-
-  
-
-  
 
   //sprite do T-Rex
   trex = createSprite (50,160,20,50); 
@@ -94,7 +85,7 @@ function setup(){
   obstaclesGroup = mew Group();
   cloudsGroup = mew Group();
 
-gameOver = createSprite(widh/2,height/2-10);
+  gameOver = createSprite(widh/2,height/2-10);
   gameOver.addImage(gameOverImg);
   gameOver.scale = 0.9;
 
@@ -102,13 +93,8 @@ gameOver = createSprite(widh/2,height/2-10);
   restart.addImage(restartImg);
   restart.scale = 0.8;
   
-  
-  
-
   trex.debug = true;
-  trex.setCollider("circle",0,0,40);
-
-  
+  trex.setCollider("circle",0,0,40);  
 }
 
 //desenha os paranaue tudo
@@ -118,140 +104,137 @@ function draw(){
   text("score: "+ score,500,50);
   
   if(gameState === PLAY){
-    //
+    //movimentação do chão
     ground.velocityX = -2;
-    //
+    
+    //atualização da pontuação e checkpoint
     score +=Math.max(1,Math.floor(getFrameRate()/60));
-    if(score>nextCheckPoint){;
-nextCheckPoint += 1000;
-      
-
-      
+    if(score>nextCheckPoint){
+      nextCheckPoint += 1000;
+      checkPointSound.play();      
     }
-    //
+    
     if(ground.x < 0){
-    ground.x = ground.width/2;
+      ground.x = ground.width/2;
     }
+    
     //pulo
-      if(keyDown("space"))&& trex.y >= 100 { 
-    trex.velocityY = -10;
-        jumpSound.play();
-      }
-     //gravidade
-      trex.velocityY += 0.8;
+    if(keyDown("space"))&& trex.y >= 100 { 
+      trex.velocityY = -10;
+      jumpSound.play();
+    }
+    
+    //gravidade
+    trex.velocityY += 0.8;
+    
     //nuvem 
-      spawnClouds();
+    spawnClouds();
     //obstáculos 
-spawnObstacles();
-if(obstacleGroup.isTouching(trex)){
-  dieSound.play();
-  gameState = END;
-
-}
-    //invisível 
-   gameOver.visible = false;
-    restart.visible = false;
+    spawnObstacles();
+    if(obstacleGroup.isTouching(trex)){
+      dieSound.play();
+      gameState = END;
+    }
     
-    
+    //gameOver e restart invisível 
+    gameOver.visible = false;
+    restart.visible = false;   
   }
     
   else if(gameState === END){
-   ground.velocityX = 0;
+    ground.velocityX = 0;
+    
     obstaclesGroup.setVelocityXEach(0);
     cloudsGroup.setVelocityXEach(0);
+    
     trex.changeAnimation("collided",trexCollided);
+    
     obstaclesGroup.setLifetimeEach(-1);
     cloudsGroup.setLifetimeEach(-1);
+    
     trex.velocityY = 0;
+    
     gameOver.visible = true;
     restart.visible = true;
+    
     if(mausePressedOver(restart)){
-    reset(); 
-
-      
+      reset();       
     }
- 
   }
-
-
   
   //colisão com chão
   trex.collide(invisibleGround);
-
-  
-  
-  
-  
-
-
-  
-
   
   drawSprites();
 }
-    
-  
-  
-
 
 function spawnClouds(){
   if(frameCount % 60 === 0){
-      cloud = createSprite(600, 100, 40, 10);
-      cloud.velocityX = -3;
+    cloud = createSprite(600, 100, 40, 10);
+    cloud.velocityX = -3;
     cloud.addImage(cloudImage);
     cloud.scale = 0.4;
+    
     cloud.y = Math.round (random(10,60));
-   cloud.depth = trex.depth;
+    
+    cloud.depth = trex.depth;
     trex.depth += 1;
+    
     cloud.lifetime = 600/3;
+    
     cloudsGroup.add(cloud);
   }
 }
 
 function spawnObstacles(){
-if(frameCount % 60 === 0){
-obstacle = createSprite(600,165,10,40);
-  obstacle.velocityX = -6;
-  let rand = Math.round(random(1,6));
-  switch (rand){
-    case 1:
-      obstacle.addImage(obstacle1);
-      break;
-    case 2:
-      obstacle.addImage(obstacle2);
-      break;
-    case 3:
-      obstacle.addImage(obstacle3);
-      break;
-    case 4:
-      obstacle.addImage(obstacle4);
-      break;
-    case 5:
-      obstacle.addImage(obstacle5);
-      break;
-    case 6:
-      obstacle.addImage(obstacle6);
-      break;
-    default:break;
-      
-  }
-obstacle.scale = 0.5;
-  obstacle.lifetime = 300;
-  obstacleGroup.add(obstacle);
+  if(frameCount % 60 === 0){
+    obstacle = createSprite(600,165,10,40);
+    obstacle.velocityX = -6;
+    
+    let rand = Math.round(random(1,6));
+    
+    switch (rand){
+      case 1:
+        obstacle.addImage(obstacle1);
+        break;
+      case 2:
+        obstacle.addImage(obstacle2);
+        break;
+      case 3:
+        obstacle.addImage(obstacle3);
+        break;
+      case 4:
+        obstacle.addImage(obstacle4);
+        break;
+      case 5:
+        obstacle.addImage(obstacle5);
+        break;
+      case 6:
+        obstacle.addImage(obstacle6);
+        break;
+      default:
+        break;
+    }
+    
+    obstacle.scale = 0.5;
+    
+    obstacle.lifetime = 300;
   
-     
-  
+    obstacleGroup.add(obstacle);  
+  }  
 }
-  
-  
-}
+
 function reset(){
-gameState = PLAY;
+  gameState = PLAY;
+  
   gameOver.visible = false;
-    restart.visible = false;
+  restart.visible = false;
+  
   obstaclesGroup.destroyEach();
   cloudsGroup.destroyEach();
-  trex.changeAnimation("running",trexRunning);
+  
+  trex.changeAnimation("running", trexRunning);
+  
   score = 0;
 }
 
