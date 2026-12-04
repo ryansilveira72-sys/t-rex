@@ -90,11 +90,11 @@ function setup(){
   obstaclesGroup = new Group();
   cloudsGroup = new Group();
 
-  gameOver = createSprite(widh/2,height/2-10);
+  gameOver = createSprite(width/2,height/2-10);
   gameOver.addImage(gameOverImg);
   gameOver.scale = 0.9;
 
-  restart = createSprite(widhl2,haight/2+40);
+  restart = createSprite(widthl2,haight/2+40);
   restart.addImage(restartImg);
   restart.scale = 0.8;
   
