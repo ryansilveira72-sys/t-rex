@@ -94,7 +94,7 @@ function setup(){
   gameOver.addImage(gameOverImg);
   gameOver.scale = 0.9;
 
-  restart = createSprite(widthl2,haight/2+40);
+  restart = createSprite(width/2,haight/2+40);
   restart.addImage(restartImg);
   restart.scale = 0.8;
   
