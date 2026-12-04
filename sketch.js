@@ -87,8 +87,8 @@ function setup(){
   invisibleGround = createSprite(200, 190, 400, 10);
   invisibleGround.visible = false;
 
-  obstaclesGroup = mew Group();
-  cloudsGroup = mew Group();
+  obstaclesGroup = new Group();
+  cloudsGroup = new Group();
 
   gameOver = createSprite(widh/2,height/2-10);
   gameOver.addImage(gameOverImg);
