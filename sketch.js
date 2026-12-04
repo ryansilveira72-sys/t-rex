@@ -124,7 +124,7 @@ function draw(){
     }
     
     //pulo
-    if(keyDown("space"))&& trex.y >= 100 { 
+    if(keyDown("space") && trex.y >= 100) { 
       trex.velocityY = -10;
       jumpSound.play();
     }
