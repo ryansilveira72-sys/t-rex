@@ -94,7 +94,7 @@ function setup(){
   gameOver.addImage(gameOverImg);
   gameOver.scale = 0.9;
 
-  restart = createSprite(width/2,haight/2+40);
+  restart = createSprite(width/2,height/2+40);
   restart.addImage(restartImg);
   restart.scale = 0.8;
   
@@ -194,7 +194,8 @@ function spawnClouds(){
 function spawnObstacles(){
   if(frameCount % 60 === 0){
     obstacle = createSprite(600,165,10,40);
-    obstacle.velocityX = -6;
+    obstacle.velocityX = -(4+3*score/1000);
+    
     
     let rand = Math.round(random(1,6));
     
