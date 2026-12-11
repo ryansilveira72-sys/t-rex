@@ -71,20 +71,21 @@ function preload(){
 
 //configuração inicial
 function setup(){
-  createCanvas(600,200);
+  createCanvas(windowWidth,windowHeight);
 
   //sprite do T-Rex
-  trex = createSprite (50,160,20,50); 
+  trex = createSprite (50,heigth-60,20,50); 
   trex.addAnimation ("running",trexRunning);
   trex.addAnimation ("collided",trexCollided);
-  trex.scale = 0.5;
+  trex.scale = 0.9;
   trex.x = 50;
 
   //sprite do Chão
-  ground = createSprite(200,180,400,20);
+  ground = createSprite(width/2,haigth-74,400,20);
   ground.addImage("ground", groundImage);
+  ground.scale = 1.7;
   //chão invisível
-  invisibleGround = createSprite(200, 190, 400, 10);
+  invisibleGround = createSprite(width/2,haigth-10,width,125);
   invisibleGround.visible = false;
 
   obstaclesGroup = new Group();
@@ -106,11 +107,11 @@ function setup(){
 function draw(){
   background ("white");
 
-  text("score: "+ score,500,50);
+  text("score: "+ score,width-300,50);
   
   if(gameState === PLAY){
     //movimentação do chão
-    ground.velocityX = -2;
+    ground.velocityX = -(4+3*score/1000);
     
     //atualização da pontuação e checkpoint
     score +=Math.max(1,Math.floor(getFrameRate()/60));
@@ -124,9 +125,10 @@ function draw(){
     }
     
     //pulo
-    if(keyDown("space") && trex.y >= 100) { 
+    if(touches.length >0 || KeyDown("space") && trex.y >= 100) { 
       trex.velocityY = -10;
       jumpSound.play();
+      touches = [];
     }
     
     //gravidade
@@ -147,6 +149,7 @@ function draw(){
   }
     
   else if(gameState === END){
+    
     ground.velocityX = 0;
     
     obstaclesGroup.setVelocityXEach(0);
@@ -162,7 +165,7 @@ function draw(){
     gameOver.visible = true;
     restart.visible = true;
     
-    if(mausePressedOver(restart)){
+    if(touches.length >0 || mausePressedOver(restart)){
       reset();       
     }
   }
