@@ -197,9 +197,10 @@ function spawnClouds(){
 }
 
 function spawnObstacles(){
-  if(frameCount % 60 === 0){
+  if(frameCount % 160 === 0){
     obstacle = createSprite(width + 5,haight - 105,10,40);
-    obstacle.velocityX = -(4+3*score/1000);
+    let velocidade = -(4+3*score/1000);
+    obstacle.velocityX = velocidade;
     
     
     let rand = Math.round(random(1,6));
@@ -229,7 +230,7 @@ function spawnObstacles(){
     
     obstacle.scale = 0.9;
     
-    obstacle.lifetime = 300;
+    obstacle.lifetime = width/velocidade;
   
     obstacleGroup.add(obstacle);  
   }  
