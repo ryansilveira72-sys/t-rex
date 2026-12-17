@@ -166,7 +166,9 @@ function draw(){
     restart.visible = true;
     
     if(touches.length >0 || mausePressedOver(restart)){
-      reset();       
+      reset();
+      touches = [];
+      
     }
   }
   
@@ -178,10 +180,10 @@ function draw(){
 
 function spawnClouds(){
   if(frameCount % 60 === 0){
-    cloud = createSprite(600, 100, 40, 10);
+    cloud = createSprite(width + 5,haigth + 120, 40, 10);
     cloud.velocityX = -3;
     cloud.addImage(cloudImage);
-    cloud.scale = 0.4;
+    cloud.scale = 0.8;
     
     cloud.y = Math.round (random(10,60));
     
@@ -196,7 +198,7 @@ function spawnClouds(){
 
 function spawnObstacles(){
   if(frameCount % 60 === 0){
-    obstacle = createSprite(600,165,10,40);
+    obstacle = createSprite(width + 5,haight - 105,10,40);
     obstacle.velocityX = -(4+3*score/1000);
     
     
@@ -225,7 +227,7 @@ function spawnObstacles(){
         break;
     }
     
-    obstacle.scale = 0.5;
+    obstacle.scale = 0.9;
     
     obstacle.lifetime = 300;
   
