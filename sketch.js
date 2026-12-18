@@ -1,4 +1,6 @@
 //FINALMENTE TRABALHEI!! 🥹🥹
+//quando eu ficar bom vou fazer um joginho top
+
 
 //T-Rex 
 let trex;
@@ -76,18 +78,18 @@ function setup(){
   createCanvas(windowWidth,windowHeight);
 
   //sprite do T-Rex
-  trex = createSprite (50,heigth-60,20,50); 
+  trex = createSprite (50,height-60,20,50); 
   trex.addAnimation ("running",trexRunning);
   trex.addAnimation ("collided",trexCollided);
   trex.scale = 0.9;
   trex.x = 50;
 
   //sprite do Chão
-  ground = createSprite(width/2,heigth-74,400,20);
+  ground = createSprite(width/2,height-74,400,20);
   ground.addImage("ground", groundImage);
   ground.scale = 1.7;
   //chão invisível
-  invisibleGround = createSprite(width/2,heigth-10,width,125);
+  invisibleGround = createSprite(width/2,height-10,width,125);
   invisibleGround.visible = false;
 
   obstaclesGroup = new Group();
@@ -182,7 +184,7 @@ function draw(){
 
 function spawnClouds(){
   if(frameCount % 60 === 0){
-    cloud = createSprite(width + 5,heigth + 120, 40, 10);
+    cloud = createSprite(width + 5,height + 120, 40, 10);
     cloud.velocityX = -3;
     cloud.addImage(cloudImage);
     cloud.scale = 0.8;
