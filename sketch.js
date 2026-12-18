@@ -1,3 +1,5 @@
+//FINALMENTE TRABALHEI!! 🥹🥹
+
 //T-Rex 
 let trex;
 let trexRunning;
@@ -123,10 +125,10 @@ function draw(){
     if(ground.x < 0){
       ground.x = ground.width/2;
     }
-    
+   
     //pulo
-    if(touches.length >0 || KeyDown("space") && trex.y >= 100) { 
-      trex.velocityY = -10;
+    if(touches.length >0 || KeyDown("space") && trex.y >= height - 125) { 
+      trex.velocityY = -16;
       jumpSound.play();
       touches = [];
     }
