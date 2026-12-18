@@ -83,11 +83,11 @@ function setup(){
   trex.x = 50;
 
   //sprite do Chão
-  ground = createSprite(width/2,haigth-74,400,20);
+  ground = createSprite(width/2,heigth-74,400,20);
   ground.addImage("ground", groundImage);
   ground.scale = 1.7;
   //chão invisível
-  invisibleGround = createSprite(width/2,haigth-10,width,125);
+  invisibleGround = createSprite(width/2,heigth-10,width,125);
   invisibleGround.visible = false;
 
   obstaclesGroup = new Group();
@@ -182,7 +182,7 @@ function draw(){
 
 function spawnClouds(){
   if(frameCount % 60 === 0){
-    cloud = createSprite(width + 5,haigth + 120, 40, 10);
+    cloud = createSprite(width + 5,heigth + 120, 40, 10);
     cloud.velocityX = -3;
     cloud.addImage(cloudImage);
     cloud.scale = 0.8;
@@ -200,7 +200,7 @@ function spawnClouds(){
 
 function spawnObstacles(){
   if(frameCount % 160 === 0){
-    obstacle = createSprite(width + 5,haight - 105,10,40);
+    obstacle = createSprite(width + 5,height - 105,10,40);
     let velocidade = -(4+3*score/1000);
     obstacle.velocityX = velocidade;
     
